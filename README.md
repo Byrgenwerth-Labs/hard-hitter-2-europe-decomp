@@ -1,4 +1,33 @@
-# Hard Hitter 2 (Europe) decompilation
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="Hard Hitter 2. Europe. The same match, at fifty frames. With the share of its functions and code matched so far." width="100%">
+</picture>
+
+<div align="center">
+
+*A byte-matching decompilation of Hard Hitter 2 (Europe)*<br>
+*(PlayStation 2): C that the original compiler turns back*<br>
+*into the game's own instructions, function by function.*
+
+</div>
+
+<div align="center">
+
+<sub>[status](docs/status.svg) &nbsp;·&nbsp; [which C gives which code](docs/idioms.md) &nbsp;·&nbsp; [the source rules](AGENTS.md)</sub>
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-how-it-works-dark.svg">
+  <img src="docs/readme/heading-how-it-works-light.svg" alt="How it works" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark.svg">
+  <img src="docs/readme/how-it-works-light.svg" alt="The source in src/ is compiled again with the original compiler and options, and compared with the original, function by function." width="100%">
+</picture>
 
 A byte-matching decompilation of **Hard Hitter 2 (Europe)**, PlayStation 2, SLES-51057.
 The European version of Hard Hitter Tennis (USA), at 50 frames a second. Both have the same 1,897 functions, 1,823 of them at the same size.
@@ -6,10 +35,12 @@ The European version of Hard Hitter Tennis (USA), at 50 frames a second. Both ha
 **Progress:** all 1,897 functions of the game's own code compile to the original's bytes (1,231,324 bytes).
 The disc shipped unoptimised and with its debug info, so types, names and source files are the originals.
 
-No executable, picture, sound or other file from a disc is in this repository, and neither is a compiler. You need your own copy of the
-game. This is an unofficial project, not connected with the game's developer or publishers.
+<a id="setup"></a>
 
-## Setup
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-setup-dark.svg">
+  <img src="docs/readme/heading-setup-light.svg" alt="Setup" width="100%">
+</picture>
 
 1. Put your disc's `SLES_510.57` in `orig/`. SHA-1: `c66060cab507e3a383b902698323b6a651361e2c`
 2. Get `ee-gcc2.9-991111` and `ee-gcc2.96` from [decompme/compilers](https://github.com/decompme/compilers), each in a folder of its name
@@ -20,7 +51,12 @@ game. This is an unofficial project, not connected with the game's developer or 
 
 You need Python 3.9 or later. `pip install capstone` adds instruction text to the listings.
 
-## Commands
+<a id="commands"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-working-dark.svg">
+  <img src="docs/readme/heading-working-light.svg" alt="Commands" width="100%">
+</picture>
 
 Run them from the top of the repository. On Windows, put `wsl.exe -e` in front of the C tools (those in `build/bin/`).
 
@@ -36,7 +72,21 @@ build/bin/older check                does that game have the tests that config/o
 build/bin/rules                      check src/ against the source rules
 ```
 
-## Compiler
+<table>
+<tr>
+<td>
+<details>
+<summary><b>The progress map</b></summary>
+
+<img src="docs/status.svg" alt="Progress map" width="780">
+
+<sub>Left: every function in address order; green is matched, yellow-green is open. Right: every source file, sized by its functions, filled from the bottom with its matched share. `python tools/status_chart.py` redraws it from `config/functions.csv` and `notes/open/`.</sub>
+
+<!-- status:figures -->1,897 of 1,897 functions matched (100%), 1,231,324 of 1,231,324 bytes (100%).
+
+</details>
+<details>
+<summary><b>Compiler</b></summary>
 
 | | |
 |---|---|
@@ -48,9 +98,11 @@ build/bin/rules                      check src/ against the source rules
 
 Two workarounds in `config/toolchain.json` stand in for a 2.96 release that isn't available: `"floats": "nearest"` (the original rounds float
 constants, this compiler cuts them off) and `"loops": "9"` (the original pads very short loops to 9 instructions, this one to 7). Each build
-changes a temporary copy of the compiler. The [American project](https://github.com/lemiur/hard-hitter-tennis-decomp#compiler) has the evidence.
+changes a temporary copy of the compiler. The [American project](https://github.com/Byrgenwerth-Labs/hard-hitter-tennis-decomp#compiler) has the evidence.
 
-## Layout
+</details>
+<details>
+<summary><b>Layout</b></summary>
 
 | Path | |
 |---|---|
@@ -62,20 +114,39 @@ changes a temporary copy of the compiler. The [American project](https://github.
 | `docs/idioms.md` | which C gives which instructions with these compilers |
 | `AGENTS.md` | the source rules |
 
-## Open
+</details>
+<details>
+<summary><b>Open</b></summary>
 
 - 40 functions contain an empty test, or code that can't be reached, that this release's own instructions don't prove. An older release shows that they were there, and `config/older-tests.csv` lists them: see AGENTS.md, R17.
 - The game was never run for this project. What the comments say about screens and rules comes from reading the code.
 - There is no link step: functions are compared one by one, and no complete executable is built.
 - RenderWare, Sony's libraries and the C library are not part of the functions counted here.
 
-## Related releases
+</details>
+<details>
+<summary><b>Related releases</b></summary>
 
 | Release | Repository |
 |---|---|
-| Hard Hitter Tennis, USA (SLUS-20568) | [hard-hitter-tennis-decomp](https://github.com/lemiur/hard-hitter-tennis-decomp) |
-| Hard Hitter, Japan (SLPS-20098) | [hard-hitter-japan-decomp](https://github.com/lemiur/hard-hitter-japan-decomp) |
-| Hard Hitter 2, Japan (SLPS-20173) | [hard-hitter-2-japan-decomp](https://github.com/lemiur/hard-hitter-2-japan-decomp) |
-| Centre Court - Hard Hitter, Europe (SLES-50636) | [centre-court-hard-hitter-decomp](https://github.com/lemiur/centre-court-hard-hitter-decomp) |
+| Hard Hitter Tennis, USA (SLUS-20568) | [hard-hitter-tennis-decomp](https://github.com/Byrgenwerth-Labs/hard-hitter-tennis-decomp) |
+| Hard Hitter, Japan (SLPS-20098) | [hard-hitter-japan-decomp](https://github.com/Byrgenwerth-Labs/hard-hitter-japan-decomp) |
+| Hard Hitter 2, Japan (SLPS-20173) | [hard-hitter-2-japan-decomp](https://github.com/Byrgenwerth-Labs/hard-hitter-2-japan-decomp) |
+| Centre Court - Hard Hitter, Europe (SLES-50636) | [centre-court-hard-hitter-decomp](https://github.com/Byrgenwerth-Labs/centre-court-hard-hitter-decomp) |
 | Hard Hitter 2, Europe (SLES-51057) | this one |
-| European Tennis Pro, Europe (SLES-51813) | [european-tennis-pro-decomp](https://github.com/lemiur/european-tennis-pro-decomp) |
+| European Tennis Pro, Europe (SLES-51813) | [european-tennis-pro-decomp](https://github.com/Byrgenwerth-Labs/european-tennis-pro-decomp) |
+
+</details>
+<details>
+<summary><b>Disclaimer</b></summary>
+
+No executable, picture, sound or other file from a disc is in this repository, and neither is a compiler. You need your own copy of the
+game. This is an unofficial project, not connected with the game's developer or publishers.
+
+Rights holders who have a concern about this repository can write to the e-mail address on
+[the organization's GitHub profile](https://github.com/Byrgenwerth-Labs).
+
+</details>
+</td>
+</tr>
+</table>
