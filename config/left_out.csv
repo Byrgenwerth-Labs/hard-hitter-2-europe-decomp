@@ -1622,7 +1622,6 @@ address,size,name,file,what
 0x002AF088,400,sceVu0DropShadowMatrix,,"Sony, C library, GCC"
 0x002AF2B8,28,sceVu0CopyVectorXYZ,,"Sony, C library, GCC"
 0x002AF560,132,sceSdTransToIOP,,"Sony, C library, GCC"
-0x002AF7E8,212,sceSdRemoteCallbackInit,,"Sony, C library, GCC"
 0x002AF8C0,100,_sdrCBThread,,RenderWare
 0x002AF928,224,_sdrCB,,RenderWare
 0x002B0DA0,40,DPRINT,,RenderWare
@@ -1722,13 +1721,6 @@ address,size,name,file,what
 0x002BB5E8,212,cosf,,"Sony, C library, GCC"
 0x002BB6C0,232,sinf,,"Sony, C library, GCC"
 0x002BB7A8,120,tanf,,"Sony, C library, GCC"
-0x002BB820,20,pow,,"Sony, C library, GCC"
-0x002BB838,20,sqrt,,"Sony, C library, GCC"
-0x002BB850,20,acosf,,"Sony, C library, GCC"
-0x002BB868,20,asinf,,"Sony, C library, GCC"
-0x002BB880,20,atan2f,,"Sony, C library, GCC"
-0x002BB898,20,powf,,"Sony, C library, GCC"
-0x002BB8B0,20,sqrtf,,"Sony, C library, GCC"
 0x002BB8C8,3924,__ieee754_pow,,"Sony, C library, GCC"
 0x002BD0F8,1084,__ieee754_acosf,,"Sony, C library, GCC"
 0x002BD538,952,__ieee754_asinf,,"Sony, C library, GCC"
@@ -1782,12 +1774,10 @@ address,size,name,file,what
 0x002C3EF8,92,__unpack_f,,"Sony, C library, GCC"
 0x002C3F58,44,__make_fp,,"Sony, C library, GCC"
 0x002C4270,208,__pack_f,,"Sony, C library, GCC"
-0x002C4340,24,abort,,"Sony, C library, GCC"
 0x002C4E08,756,_free_r,,"Sony, C library, GCC"
 0x002C5100,364,_malloc_trim_r,,"Sony, C library, GCC"
 0x002C61C8,600,malloc_extend_top,,"Sony, C library, GCC"
 0x002C6420,1832,_malloc_r,,"Sony, C library, GCC"
-0x002C6C28,148,memcmp,,RenderWare
 0x002C6CBC,176,memcpy,,RenderWare
 0x002C6D6C,260,memmove,,RenderWare
 0x002C6E70,192,memset,,RenderWare
@@ -1800,7 +1790,6 @@ address,size,name,file,what
 0x002C9F80,5728,_vfprintf_r,,"Sony, C library, GCC"
 0x002CB5E0,448,cvt,,"Sony, C library, GCC"
 0x002CB7A0,220,exponent,,"Sony, C library, GCC"
-0x002CC850,128,asctime_r,,"Sony, C library, GCC"
 0x002CDDF8,184,__sflags,,"Sony, C library, GCC"
 0x002CDF40,12,_localeconv_r,,"Sony, C library, GCC"
 0x002D07D0,180,_calloc_r,,"Sony, C library, GCC"
